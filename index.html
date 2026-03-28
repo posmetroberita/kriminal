@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kriminal – Pos Metro Berita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --paper: #f5f0e8;
+      --accent: #c0392b;
+      --accent-dark: #7b241c;
+      --muted: #6b6560;
+      --rule: #2c2c2c;
+      --highlight: #fff3cd;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 16px;
+      line-height: 1.65;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f5f0e8'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23e8e2d8' opacity='0.4'/%3E%3C/svg%3E");
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding: 1.5rem 1rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,0.02) 3px,
+        rgba(255,255,255,0.02) 4px
+      );
+      pointer-events: none;
+    }
+    .masthead-label {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #fff;
+    }
+    .masthead h1 span {
+      color: var(--accent);
+    }
+    .masthead-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-top: 0.6rem;
+    }
+    .masthead-date {
+      font-size: 0.7rem;
+      color: #888;
+      margin-top: 0.3rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 36px;
+    }
+    .ticker-label {
+      background: var(--accent-dark);
+      padding: 0 1rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-track {
+      display: flex;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track span {
+      font-size: 0.75rem;
+      padding: 0 2.5rem;
+    }
+    .ticker-track span::after {
+      content: '◆';
+      margin-left: 2.5rem;
+      opacity: 0.5;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      border-top: 3px double var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      background: var(--paper);
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-right: 1px solid #ccc;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:first-child { border-left: 1px solid #ccc; }
+    nav a:hover, nav a.active { background: var(--ink); color: #fff; }
+    nav a.active { color: var(--accent); background: var(--ink); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .section-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0 1.4rem;
+    }
+    .section-rule h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .section-rule h2 span {
+      color: var(--accent);
+    }
+    .section-rule::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--rule), transparent);
+    }
+
+    /* ── HERO GRID ── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 300px;
+      grid-template-rows: auto auto;
+      gap: 0;
+      border: 1px solid #c8c0b0;
+    }
+
+    .hero-main {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+      border-right: 1px solid #c8c0b0;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .hero-main .img-wrap {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #1a0a0a 0%, #3d0c0c 50%, #1a0a0a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-main .img-wrap::before {
+      content: '🚔';
+      font-size: 5rem;
+      opacity: 0.3;
+      position: absolute;
+    }
+    .hero-main .img-wrap .breaking-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+    .hero-main h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 0.7rem;
+    }
+    .hero-main h3 a { color: var(--ink); text-decoration: none; }
+    .hero-main h3 a:hover { text-decoration: underline; }
+    .hero-main p { font-size: 0.9rem; color: #444; }
+
+    .hero-secondary {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+      border-right: 1px solid #c8c0b0;
+      border-bottom: 1px solid #c8c0b0;
+      padding: 1.2rem;
+    }
+    .hero-tertiary {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      border-right: 1px solid #c8c0b0;
+      padding: 1.2rem;
+    }
+    .hero-side {
+      grid-column: 3 / 4;
+      grid-row: 1 / 3;
+      padding: 1.2rem;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 130px;
+      background: linear-gradient(135deg, #111 0%, #2d2d2d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      opacity: 0.6;
+      margin-bottom: 0.8rem;
+    }
+    .card-img.blue { background: linear-gradient(135deg, #0a1a2d 0%, #1a3d5c 100%); }
+    .card-img.green { background: linear-gradient(135deg, #0a1a0a 0%, #1a3d1a 100%); }
+
+    .card-category {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    .card-title a { color: var(--ink); text-decoration: none; }
+    .card-title a:hover { text-decoration: underline; }
+    .card-excerpt { font-size: 0.82rem; color: #555; }
+    .card-meta { font-size: 0.68rem; color: var(--muted); margin-top: 0.6rem; }
+
+    /* side list */
+    .side-list { list-style: none; }
+    .side-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .side-list li:last-child { border-bottom: none; }
+    .side-list .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #e0d8cc;
+      display: block;
+      line-height: 1;
+    }
+    .side-list .stitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .side-list .stitle a { color: inherit; text-decoration: none; }
+    .side-list .stitle a:hover { color: var(--accent); }
+    .side-list .smeta { font-size: 0.65rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── MIDDLE BAND ── */
+    .alert-band {
+      background: var(--ink);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      border-left: 6px solid var(--accent);
+    }
+    .alert-band .icon { font-size: 2rem; flex-shrink: 0; }
+    .alert-band h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+    .alert-band p { font-size: 0.82rem; color: #ccc; }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .news-card {
+      border: 1px solid #c8c0b0;
+      background: #fff;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .news-card:hover {
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: translate(-2px, -2px);
+    }
+    .news-card .nc-img {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #1a0a0a, #3d1a0a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      opacity: 0.5;
+      position: relative;
+    }
+    .news-card .nc-img .nc-badge {
+      position: absolute;
+      bottom: 8px; left: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+    }
+    .news-card .nc-body { padding: 1rem; }
+    .news-card .nc-cat { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    .news-card .nc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0.3rem 0 0.5rem;
+    }
+    .news-card .nc-title a { color: var(--ink); text-decoration: none; }
+    .news-card .nc-title a:hover { text-decoration: underline; }
+    .news-card .nc-excerpt { font-size: 0.78rem; color: #555; }
+    .news-card .nc-meta { font-size: 0.65rem; color: var(--muted); margin-top: 0.6rem; display: flex; gap: 1rem; }
+
+    /* ── SIDEBAR LAYOUT ── */
+    .two-col { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; margin-bottom: 2.5rem; }
+
+    .list-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .list-card:first-child { padding-top: 0; }
+    .list-card .lc-img {
+      width: 90px;
+      height: 70px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1a0a0a, #2d1a0a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      opacity: 0.5;
+    }
+    .list-card .lc-body { flex: 1; }
+    .list-card .lc-cat { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+    .list-card .lc-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; line-height: 1.25; margin: 0.2rem 0; }
+    .list-card .lc-title a { color: var(--ink); text-decoration: none; }
+    .list-card .lc-title a:hover { text-decoration: underline; }
+    .list-card .lc-meta { font-size: 0.65rem; color: var(--muted); }
+
+    /* sidebar widgets */
+    .widget { border: 1px solid #c8c0b0; margin-bottom: 1.5rem; background: #fff; }
+    .widget-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .widget-header span { color: var(--accent); }
+    .widget-body { padding: 1rem; }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border: 1px solid #999;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tag.hot { border-color: var(--accent); color: var(--accent); }
+    .tag.hot:hover { background: var(--accent); color: #fff; }
+
+    .stat-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee; font-size: 0.8rem; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row .label { color: var(--muted); }
+    .stat-row .value { font-weight: 700; font-family: 'Playfair Display', serif; }
+    .stat-row .value.red { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: #aaa;
+      padding: 3rem 1.5rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand h2 span { color: var(--accent); }
+    .footer-brand p { font-size: 0.8rem; line-height: 1.7; }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #333;
+    }
+    .footer-col a { display: block; font-size: 0.78rem; color: #888; text-decoration: none; margin-bottom: 0.4rem; }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1rem; border-top: 1px solid #333; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; }
+
+    /* ── UTILS ── */
+    .divider { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+    .divider.thin { border-width: 1px; border-color: #ddd; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+      .hero-side { display: none; }
+      .hero-main { grid-row: 1; }
+      .hero-secondary, .hero-tertiary { grid-column: 2; grid-row: auto; }
+      .two-col { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-main { grid-column: 1; grid-row: auto; border-right: none; border-bottom: 1px solid #c8c0b0; }
+      .hero-secondary { grid-column: 1; border-right: none; }
+      .hero-tertiary { grid-column: 1; border-right: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-label">Pos Metro Berita</div>
+  <h1>KRIMI<span>NAL</span></h1>
+  <div class="masthead-sub">Liputan Mendalam · Fakta Terpercaya · Hukum & Keamanan</div>
+  <div class="masthead-date" id="currentDate"></div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">TERKINI</div>
+  <div style="overflow:hidden;flex:1;">
+    <div class="ticker-track">
+      <span>Polisi tangkap sindikat penipuan online di Jakarta Selatan</span>
+      <span>BNN ungkap jaringan narkoba lintas provinsi senilai Rp 50 miliar</span>
+      <span>Kasus pencurian kendaraan bermotor meningkat 18% di Surabaya</span>
+      <span>Tersangka korupsi dana desa ditahan Kejaksaan Negeri Madiun</span>
+      <span>Tim Brimob gerebek gudang senjata ilegal di Kalimantan Timur</span>
+      <!-- duplikat untuk loop mulus -->
+      <span>Polisi tangkap sindikat penipuan online di Jakarta Selatan</span>
+      <span>BNN ungkap jaringan narkoba lintas provinsi senilai Rp 50 miliar</span>
+      <span>Kasus pencurian kendaraan bermotor meningkat 18% di Surabaya</span>
+      <span>Tersangka korupsi dana desa ditahan Kejaksaan Negeri Madiun</span>
+      <span>Tim Brimob gerebek gudang senjata ilegal di Kalimantan Timur</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#">Beranda</a>
+  <a href="#" class="active">Kriminal</a>
+  <a href="#">Narkoba</a>
+  <a href="#">Korupsi</a>
+  <a href="#">Kekerasan</a>
+  <a href="#">Penipuan</a>
+  <a href="#">Hukum</a>
+  <a href="#">Regional</a>
+</nav>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- HERO SECTION -->
+  <div class="section-rule"><h2>LAPORAN <span>UTAMA</span></h2></div>
+
+  <div class="hero-grid">
+    <!-- Main Story -->
+    <article class="hero-main">
+      <div class="img-wrap">
+        <div class="breaking-badge">⚡ Breaking</div>
+        🚨
+      </div>
+      <div class="card-category">Penipuan Terorganisir</div>
+      <h3><a href="#">Sindikat Penipuan Online Berkedok Investasi Crypto Diringkus, Kerugian Korban Capai Rp 120 Miliar</a></h3>
+      <p>Bareskrim Polri berhasil membongkar jaringan penipuan investasi kripto yang beroperasi dari 3 provinsi. Sebanyak 17 tersangka diamankan setelah penyelidikan panjang selama delapan bulan.</p>
+      <div class="card-meta">📰 Reporter: Andi Susanto &nbsp;·&nbsp; ⏱ 2 jam lalu &nbsp;·&nbsp; 👁 14.320 pembaca</div>
+    </article>
+
+    <!-- Secondary -->
+    <article class="hero-secondary">
+      <div class="card-img blue">🔫</div>
+      <div class="card-category">Senjata Ilegal</div>
+      <div class="card-title"><a href="#">Polda Kaltim Sita 230 Senjata Api Rakitan dari Gudang Tersembunyi di Hutan</a></div>
+      <div class="card-excerpt">Operasi Senyap mengungkap jaringan produksi senjata ilegal yang memasok berbagai wilayah konflik.</div>
+      <div class="card-meta">3 jam lalu · Kaltim</div>
+    </article>
+
+    <!-- Tertiary -->
+    <article class="hero-tertiary">
+      <div class="card-img green">💊</div>
+      <div class="card-category">Narkoba</div>
+      <div class="card-title"><a href="#">BNN Gagalkan Pengiriman 1,2 Ton Ganja dari Aceh, 5 Kurir Ditangkap di Pelabuhan</a></div>
+      <div class="card-excerpt">Modus baru sembunyi dalam peti kayu ekspor berhasil dideteksi anjing pelacak K9.</div>
+      <div class="card-meta">5 jam lalu · Aceh</div>
+    </article>
+
+    <!-- Side list -->
+    <aside class="hero-side">
+      <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;">Terpopuler Hari Ini</div>
+      <ol class="side-list">
+        <li>
+          <span class="num">01</span>
+          <div class="stitle"><a href="#">Mantan Kepala Desa Madiun Divonis 7 Tahun Penjara atas Korupsi Dana BOS</a></div>
+          <div class="smeta">Korupsi · 1 jam lalu</div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div class="stitle"><a href="#">Pelaku Penganiayaan Pelajar di Depok Akhirnya Menyerahkan Diri ke Polisi</a></div>
+          <div class="smeta">Kekerasan · 4 jam lalu</div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div class="stitle"><a href="#">Waspada! Modus Kejahatan Baru: Hipnotis via Video Call Sasar Lansia</a></div>
+          <div class="smeta">Penipuan · 6 jam lalu</div>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <div class="stitle"><a href="#">Polisi Buru DPO Pelaku Pembunuhan Berantai di Tiga Kabupaten</a></div>
+          <div class="smeta">Pembunuhan · 8 jam lalu</div>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <div class="stitle"><a href="#">Remaja 16 Tahun Jadi Otak Perampokan Minimarket di Bekasi</a></div>
+          <div class="smeta">Perampokan · 10 jam lalu</div>
+        </li>
+      </ol>
+    </aside>
+  </div>
+
+  <!-- ALERT BAND -->
+  <div class="alert-band">
+    <div class="icon">⚠️</div>
+    <div>
+      <h4>Waspada Kejahatan di Lingkungan Anda</h4>
+      <p>Tingkat kriminalitas meningkat di beberapa kota besar. Selalu laporkan aktivitas mencurigakan ke Hotline Polri: <strong>110</strong> atau melalui aplikasi Polisi Kita.</p>
+    </div>
+  </div>
+
+  <!-- LATEST NEWS CARDS -->
+  <div class="section-rule"><h2>BERITA <span>TERBARU</span></h2></div>
+
+  <div class="cards-grid">
+    <div class="news-card">
+      <div class="nc-img" style="background:linear-gradient(135deg,#1a0a0a,#3d1500);">
+        <div class="nc-badge">Korupsi</div>🏛️
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">Hukum & Peradilan</div>
+        <div class="nc-title"><a href="#">KPK Tetapkan 3 Tersangka Baru dalam Kasus Suap Proyek Jalan Senilai Rp 45 Miliar</a></div>
+        <div class="nc-excerpt">Penyidik KPK mengembangkan kasus dan menemukan aliran dana ke sejumlah pejabat daerah.</div>
+        <div class="nc-meta"><span>⏱ 30 menit lalu</span><span>👁 3.210</span></div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="nc-img" style="background:linear-gradient(135deg,#0a1a0a,#152d15);">
+        <div class="nc-badge">Narkoba</div>💊
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">Narkotika</div>
+        <div class="nc-title"><a href="#">Mahasiswa Semester Akhir Ditangkap Jadi Kurir Sabu Antarkampus di Bandung</a></div>
+        <div class="nc-excerpt">Tersangka tergiur iming-iming bayaran Rp 5 juta per pengiriman oleh bandar yang beroperasi online.</div>
+        <div class="nc-meta"><span>⏱ 1 jam lalu</span><span>👁 5.870</span></div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="nc-img" style="background:linear-gradient(135deg,#0a0a1a,#151530);">
+        <div class="nc-badge">Siber</div>💻
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">Kejahatan Siber</div>
+        <div class="nc-title"><a href="#">Hacker Lokal Bobol Sistem Perbankan, Curi Data 200 Ribu Nasabah untuk Dijual</a></div>
+        <div class="nc-excerpt">Pelaku berhasil menembus lapisan keamanan menggunakan metode SQL Injection canggih.</div>
+        <div class="nc-meta"><span>⏱ 2 jam lalu</span><span>👁 9.450</span></div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="nc-img" style="background:linear-gradient(135deg,#1a0a0a,#2d0a0a);">
+        <div class="nc-badge">Kekerasan</div>⚔️
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">Kekerasan Rumah Tangga</div>
+        <div class="nc-title"><a href="#">KDRT Berulang, Suami di Surabaya Akhirnya Dijebloskan ke Tahanan Setelah Laporan ke-4</a></div>
+        <div class="nc-excerpt">Komnas Perempuan menyoroti lambatnya respons aparat terhadap korban kekerasan dalam rumah tangga.</div>
+        <div class="nc-meta"><span>⏱ 3 jam lalu</span><span>👁 7.120</span></div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="nc-img" style="background:linear-gradient(135deg,#1a1500,#2d2500);">
+        <div class="nc-badge">Pencurian</div>🏍️
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">Pencurian</div>
+        <div class="nc-title"><a href="#">Geng Motor Spesialis Curanmor Akhirnya Dibekuk Polrestabes Medan, 12 Motor Dikembalikan</a></div>
+        <div class="nc-excerpt">Komplotan beranggotakan 8 orang ini telah beroperasi selama 14 bulan dengan lebih dari 40 kasus.</div>
+        <div class="nc-meta"><span>⏱ 4 jam lalu</span><span>👁 4.330</span></div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="nc-img" style="background:linear-gradient(135deg,#0a1a1a,#0a2d2d);">
+        <div class="nc-badge">Penipuan</div>📱
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">Penipuan Digital</div>
+        <div class="nc-title"><a href="#">Modus Pinjol Ilegal Baru: Tawarkan Bunga Rendah, Bungakan Berlipat Ganda Setelah Cair</a></div>
+        <div class="nc-excerpt">OJK memperingatkan masyarakat agar selalu cek daftar resmi sebelum mengajukan pinjaman online.</div>
+        <div class="nc-meta"><span>⏱ 5 jam lalu</span><span>👁 11.200</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- TWO COLUMN: LIST + SIDEBAR -->
+  <div class="two-col">
+    <div>
+      <div class="section-rule"><h2>REGIONAL <span>TERKINI</span></h2></div>
+
+      <article class="list-card">
+        <div class="lc-img">🚓</div>
+        <div class="lc-body">
+          <div class="lc-cat">Jawa Timur</div>
+          <div class="lc-title"><a href="#">Polresta Madiun Tangkap Pelaku Pemerasan Berkedok Debt Collector Ilegal</a></div>
+          <div class="lc-meta">Kriminal · 6 jam lalu · 2.450 pembaca</div>
+        </div>
+      </article>
+
+      <article class="list-card">
+        <div class="lc-img">🔍</div>
+        <div class="lc-body">
+          <div class="lc-cat">DKI Jakarta</div>
+          <div class="lc-title"><a href="#">Polda Metro Jaya Bongkar Jaringan Produksi Uang Palsu di Kawasan Industri Cakung</a></div>
+          <div class="lc-meta">Pemalsuan · 7 jam lalu · 6.780 pembaca</div>
+        </div>
+      </article>
+
+      <article class="list-card">
+        <div class="lc-img">⚖️</div>
+        <div class="lc-body">
+          <div class="lc-cat">Jawa Barat</div>
+          <div class="lc-title"><a href="#">Mafia Tanah di Bogor Berhasil Dijerat, Korban Kehilangan Lahan 5 Hektare Selama 10 Tahun</a></div>
+          <div class="lc-meta">Mafia Tanah · 8 jam lalu · 8.910 pembaca</div>
+        </div>
+      </article>
+
+      <article class="list-card">
+        <div class="lc-img">🚨</div>
+        <div class="lc-body">
+          <div class="lc-cat">Bali</div>
+          <div class="lc-title"><a href="#">WNA Asal Eropa Ditangkap Atas Kepemilikan Narkoba di Seminyak, Hadapi Ancaman Penjara Seumur Hidup</a></div>
+          <div class="lc-meta">Narkoba · 9 jam lalu · 13.400 pembaca</div>
+        </div>
+      </article>
+
+      <article class="list-card">
+        <div class="lc-img">🏦</div>
+        <div class="lc-body">
+          <div class="lc-cat">Sulawesi Selatan</div>
+          <div class="lc-title"><a href="#">Nasabah Bank Kehilangan Rp 300 Juta Akibat Skimming ATM, Polisi Buru Pelaku ke Filipina</a></div>
+          <div class="lc-meta">Kejahatan Perbankan · 10 jam lalu · 4.560 pembaca</div>
+        </div>
+      </article>
+
+      <article class="list-card">
+        <div class="lc-img">👮</div>
+        <div class="lc-body">
+          <div class="lc-cat">Kalimantan Selatan</div>
+          <div class="lc-title"><a href="#">Oknum Polisi Aktif Tertangkap Tangan Jual Barang Bukti Narkoba ke Bandar</a></div>
+          <div class="lc-meta">Korupsi Aparat · 11 jam lalu · 19.870 pembaca</div>
+        </div>
+      </article>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <!-- Tag Cloud -->
+      <div class="widget">
+        <div class="widget-header">Topik <span>Populer</span></div>
+        <div class="widget-body">
+          <div class="tag-cloud">
+            <span class="tag hot">Narkoba</span>
+            <span class="tag hot">Korupsi</span>
+            <span class="tag">Pembunuhan</span>
+            <span class="tag hot">Penipuan Online</span>
+            <span class="tag">KDRT</span>
+            <span class="tag">Curanmor</span>
+            <span class="tag hot">Siber</span>
+            <span class="tag">Mafia Tanah</span>
+            <span class="tag">Perampokan</span>
+            <span class="tag">Pemalsuan</span>
+            <span class="tag hot">KPK</span>
+            <span class="tag">Pinjol Ilegal</span>
+            <span class="tag">Skimming</span>
+            <span class="tag">Brimob</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="widget">
+        <div class="widget-header">Statistik <span>Kriminal</span> Bulan Ini</div>
+        <div class="widget-body">
+          <div class="stat-row"><span class="label">Kasus Dilaporkan</span><span class="value red">4.782</span></div>
+          <div class="stat-row"><span class="label">Tersangka Ditangkap</span><span class="value">3.109</span></div>
+          <div class="stat-row"><span class="label">Kasus Selesai</span><span class="value">2.847</span></div>
+          <div class="stat-row"><span class="label">Narkoba Disita (kg)</span><span class="value red">1.423</span></div>
+          <div class="stat-row"><span class="label">Nilai Aset Disita</span><span class="value">Rp 78 M</span></div>
+          <div class="stat-row"><span class="label">DPO Masih Buron</span><span class="value red">218</span></div>
+        </div>
+      </div>
+
+      <!-- Hotline -->
+      <div class="widget">
+        <div class="widget-header">Kontak <span>Darurat</span></div>
+        <div class="widget-body">
+          <div class="stat-row"><span class="label">📞 Polisi</span><span class="value">110</span></div>
+          <div class="stat-row"><span class="label">📞 BNN</span><span class="value">80880</span></div>
+          <div class="stat-row"><span class="label">📞 KPK Pengaduan</span><span class="value">198</span></div>
+          <div class="stat-row"><span class="label">📞 LPSK</span><span class="value">1500454</span></div>
+          <div class="stat-row"><span class="label">💬 WhatsApp Polri</span><span class="value">08119910110</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>Pos Metro <span>Berita</span></h2>
+      <p>Media independen yang berkomitmen menyajikan berita kriminal dan hukum secara akurat, berimbang, dan bertanggung jawab. Kami memperjuangkan kebenaran demi keadilan masyarakat Indonesia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Kanal Berita</h4>
+      <a href="#">Kriminal</a>
+      <a href="#">Narkoba</a>
+      <a href="#">Korupsi</a>
+      <a href="#">Kekerasan</a>
+      <a href="#">Kejahatan Siber</a>
+      <a href="#">Hukum & Peradilan</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tentang Kami</h4>
+      <a href="#">Redaksi</a>
+      <a href="#">Kode Etik</a>
+      <a href="#">Hubungi Kami</a>
+      <a href="#">Iklan</a>
+      <a href="#">Kebijakan Privasi</a>
+      <a href="#">Pedoman Media Siber</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Pos Metro Berita. Seluruh hak dilindungi undang-undang.</span>
+    <span>Terdaftar di Dewan Pers Indonesia</span>
+  </div>
+</footer>
+
+<script>
+  // Tanggal dinamis
+  const d = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('currentDate').textContent = d.toLocaleDateString('id-ID', opts);
+</script>
+</body>
+</html>
